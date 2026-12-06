@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
 /* Layout concept: graph-paper notebook turned developer portfolio.
-   Floating glass nav, hero with portrait + math ring, tabbed skills, project cards with drawn previews. */
+   Floating glass nav, hero, tabbed skills, project cards with drawn previews. */
 :root{
   --bg:#F1F4F9; --surface:#FFFFFF; --surface2:#E7ECF4; --glass:rgba(255,255,255,.74);
   --fg:#0D1A2D; --muted:#46566E; --line:#D3DBE7;
@@ -95,7 +95,7 @@ section{padding-block:clamp(56px,8vw,100px);scroll-margin-top:84px}
 
 /* hero */
 .hero{padding-top:clamp(36px,6vw,68px);display:grid;gap:44px;align-items:center}
-@media(min-width:900px){.hero{grid-template-columns:1.15fr .85fr;gap:56px}}
+.hero .intro{max-width:64ch}
 .hi{font:500 .9rem var(--f-mono);color:var(--accent);margin-bottom:14px}
 .hi span{background:var(--accent-soft);padding:5px 12px;border-radius:99px;display:inline-block}
 .hero h1{font-size:clamp(2.6rem,7vw,4.8rem);font-weight:800;letter-spacing:-.025em}
@@ -106,20 +106,6 @@ section{padding-block:clamp(56px,8vw,100px);scroll-margin-top:84px}
 .hero .row{margin-top:28px}
 .socials{display:flex;gap:10px;margin-top:24px;align-items:center}
 .socials small{font:500 .78rem var(--f-mono);color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-right:4px}
-.portrait{position:relative;width:min(100%,380px);aspect-ratio:1;margin-inline:auto;display:grid;place-items:center}
-.ring{position:absolute;inset:0;width:100%;height:100%;animation:rot 60s linear infinite}
-@keyframes rot{to{transform:rotate(360deg)}}
-.ring text{font:500 15px var(--f-mono);fill:var(--muted)}
-.ring circle{fill:none;stroke:var(--line);stroke-width:1.2}
-.frame{position:relative;width:76%;aspect-ratio:1;border-radius:50%;border:3px solid var(--accent);overflow:hidden;background:var(--surface2);
-  box-shadow:0 0 0 8px var(--accent-soft),0 18px 50px rgba(29,78,216,.22);transition:transform .35s,box-shadow .35s;display:grid;place-items:center}
-.frame:hover{transform:scale(1.03);box-shadow:0 0 0 10px var(--accent-soft),0 22px 60px rgba(29,78,216,.32)}
-.frame img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
-.ph-photo{display:grid;gap:10px;justify-items:center;text-align:center;padding:18px;color:var(--muted);font-size:.86rem}
-.ph-photo .initial{font:800 4.2rem var(--f-display);color:var(--accent);line-height:1}
-.ph-photo b{font:500 .7rem var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--amber)}
-.badge-float{position:absolute;right:2%;bottom:10%;background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:14px;padding:8px 12px;font:500 .74rem var(--f-mono);box-shadow:var(--shadow)}
-.badge-float b{color:var(--accent);font-weight:500;display:block;font-size:.8rem}
 
 /* about */
 .about{display:grid;gap:36px}
@@ -352,7 +338,6 @@ footer .brand{margin:0 0 10px}
   <symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
   <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
   <symbol id="copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></symbol>
-  <symbol id="cam" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol>
   <symbol id="brain" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/><path d="M8 6h8M7 7.5l4 3.2M17 7.5l-4 3.2M7 16.5l4-3.2M17 16.5l-4-3.2"/></symbol>
   <symbol id="video" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></symbol>
   <symbol id="pen" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="m14 6 3 3"/></symbol>
@@ -382,7 +367,7 @@ footer .brand{margin:0 0 10px}
   <div>
     <p class="hi"><span>Bahauddin Zakariya University, Multan</span></p>
     <h1>Hi, I'm <em>Shumaila</em></h1>
-   <p class="role">BS Mathematics Student<i>|</i>Web Developer<i>|</i>Problem Solver<i>|</i>ML &amp; Generative AI Learner</p>
+    <p class="role">BS Mathematics Student<i>|</i>Web Developer<i>|</i>Problem Solver<i>|</i>ML &amp; Generative AI Learner</p>
     <p class="intro">I'm a Full-Stack Web Developer focused on building modern web applications, interactive dashboards, tools, and learning platforms. My experience includes frontend and backend development, SQL databases, API integration, and RAG-based applications. I'm continuously expanding my knowledge of Machine Learning and Generative AI while exploring Cryptography and information security. I combine technical skills, mathematical thinking, and creativity to transform ideas into practical solutions and solve real-world problems.<p>
     <div class="row">
       <a class="btn primary" href="#work" data-go="work">Explore My Work</a>
@@ -395,32 +380,14 @@ footer .brand{margin:0 0 10px}
       <a class="icon-btn" href="https://www.linkedin.com/in/shumaila-ramzan-9a82072b9" target="_blank" rel="noopener" aria-label="Shumaila on LinkedIn"><svg class="i"><use href="#li"/></svg></a>
     </div>
   </div>
-  <div class="portrait reveal">
-    <svg class="ring" viewBox="0 0 400 400" aria-hidden="true">
-      <circle cx="200" cy="200" r="190"/>
-      <circle cx="200" cy="200" r="168" stroke-dasharray="2 8"/>
-      <text x="200" y="28" text-anchor="middle">π</text><text x="372" y="206" text-anchor="middle">∑</text>
-      <text x="200" y="384" text-anchor="middle">∫</text><text x="28" y="206" text-anchor="middle">√</text>
-      <text x="330" y="70" text-anchor="middle">f(x)</text><text x="70" y="336" text-anchor="middle">x²</text>
-    </svg>
-    <div class="frame" id="frame">
-      <img id="photo" alt="Portrait of Shumaila" hidden>
-      <div class="ph-photo" id="photoPh">
-        <b>Photo placeholder</b>
-        <div class="initial" aria-hidden="true">S</div>
-        <button class="btn sm" type="button" id="pickPhoto"><svg class="s"><use href="#cam"/></svg> Add your photo</button>
-        <input type="file" id="photoFile" accept="image/*" class="sr-only" aria-label="Choose a profile photo">
-      </div>
-    </div>
-    <div class="badge-float">Mathematics<b>× Technology</b></div>
-  </div>
 </section>
 
 <section id="about">
   <div class="sh reveal"><div class="eyebrow">About</div><h2>A student and developer building with math and AI</h2></div>
   <div class="about">
     <div class="reveal">
-      <p class="lead">I'm a Full-Stack Web Developer passionate about building modern, responsive, and scalable web applications. I specialize in frontend and backend development, SQL databases, API integration, and AI-powered applications, including RAG systems. I'm also exploring Machine Learning, Generative AI, and Cryptography to create innovative solutions that solve real-world problems.</p>
+      
+      <p>I enjoy transforming ideas into practical projects, from weather and inventory dashboards to learning platforms. Right now I am learning machine learning, generative AI, and how to build RAG-based apps that answer questions from your own documents, and I am exploring crypto alongside them.</p>
       <div class="tagrow" aria-label="Areas of interest">
         <span>Machine Learning</span><span>Generative AI</span><span>RAG Apps</span><span>Crypto</span><span>Python</span><span>Web Development</span>
         <span>Data Analysis</span><span>Mathematical Computing</span><span>Procurement</span><span>Graphic Designing</span>
@@ -444,12 +411,11 @@ footer .brand{margin:0 0 10px}
   <div class="tl">
     <div class="tl-item now reveal">
       <div class="card hov exp">
-<h3>Intern </h3>
-        <span class="pill">Procurement Team</span>
-        
+        <span class="pill">Currently Continuing</span>
+        <h3>Intern, Procurement Team</h3>
         <div class="org">ENI Solutions</div>
         <p class="d">ENI Solutions is a company providing Electrical, Instrumentation and Automation services, combining quality delivery with cost-saving methods, technical support and full customer service.</p>
-        <p class="d" style="margin-top:10px">As an intern in the procurement team, I learned how the company works, including how quotations are prepared, while developing professional and technical skills.</p>
+        <p class="d" style="margin-top:10px">As an intern in the procurement team, I am learning how the company works, including how quotations are prepared, while developing professional and technical skills.</p>
       </div>
     </div>
     <div class="tl-item reveal">
@@ -471,21 +437,104 @@ footer .brand{margin:0 0 10px}
 
 
 <section id="optimization">
-  <div class="sh reveal"><div class="eyebrow">Optimization</div><h2>Finding the best decision within limits</h2></div>
+  <div class="sh reveal"><div class="eyebrow">Optimization</div><h2>Finding the best decision within limits</h2><p>Optimization is the mathematics of choosing the best option when resources are limited. It sits behind production plans, procurement budgets, inventory levels and delivery routes.</p></div>
 
-  <div class="card reveal">
-    <h3>What is optimization?</h3>
-    <p class="d2">Optimization is the mathematics of choosing the best option when resources are limited. A problem has a goal to maximise or minimise (profit, cost, time) and constraints that must be respected (budget, stock, capacity). Linear programming, solved with the simplex method, is the part I focus on.</p>
-    <h3>Where it is used</h3>
-    <div class="tagrow" style="margin-top:0"><span>Production planning</span><span>Procurement and purchasing</span><span>Inventory control</span><span>Transport and routes</span><span>Budget allocation</span><span>Machine learning</span></div>
+  <div class="two">
+    <div class="card reveal">
+      <h3>The three ingredients</h3>
+      <ul class="defs">
+        <li><b>Decision variables</b><span>The quantities I can choose, such as how many units of each product to make or order.</span></li>
+        <li><b>Objective function</b><span>The single number to maximise (profit) or minimise (cost, waste, time).</span></li>
+        <li><b>Constraints</b><span>The limits that must hold, such as budget, stock, machine hours or demand.</span></li>
+      </ul>
+      <p class="note">Together they form a <em>model</em>. The set of choices that satisfy every constraint is the <em>feasible region</em>, and the best of them is the <em>optimal solution</em>.</p>
+    </div>
+    <div class="card reveal">
+      <h3>Where it is used</h3>
+      <ul class="defs">
+        <li><b>Linear programming</b><span>Straight-line objective and constraints. The foundation of the field and the focus of my work.</span></li>
+        <li><b>Integer programming</b><span>Decisions that must be whole numbers, like trucks or machines.</span></li>
+        <li><b>Nonlinear optimization</b><span>Curved objectives, used for example when training machine learning models by minimising a loss.</span></li>
+        <li><b>Duality</b><span>Every linear program has a twin problem. Solving one tells you about the other.</span></li>
+      </ul>
+      <div class="tagrow"><span>Production planning</span><span>Procurement</span><span>Inventory</span><span>Transport</span></div>
+    </div>
+  </div>
+
+  <div class="card reveal sec-gap">
+    <h3>A worked example</h3>
+    <p class="d2">A workshop makes two products. Each unit of product 1 earns 40 and each unit of product 2 earns 30. Two shared resources limit production.</p>
+    <div class="ex">
+      <div>
+        <pre class="math" aria-label="The linear programming model">Maximise  Z = 40x₁ + 30x₂
+subject to
+  x₁ +  x₂ ≤ 12
+  2x₁ + x₂ ≤ 16
+  x₁, x₂ ≥ 0</pre>
+        <table class="ctable">
+          <caption class="sr-only">Objective value at each corner point of the feasible region</caption>
+          <thead><tr><th scope="col">Corner (x₁, x₂)</th><th scope="col">Z = 40x₁ + 30x₂</th></tr></thead>
+          <tbody>
+            <tr><td>(0, 0)</td><td>0</td></tr>
+            <tr><td>(8, 0)</td><td>320</td></tr>
+            <tr><td>(0, 12)</td><td>360</td></tr>
+            <tr class="best"><td>(4, 8)</td><td>400, the maximum</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="plot"><svg viewBox="0 0 330 240" role="img" aria-label="Graph of the feasible region for the example, a four-sided shape with its best corner at x1 equals 4 and x2 equals 8">
+<g stroke="var(--line)"><line x1="40" y1="200" x2="300" y2="200"/><line x1="40" y1="200" x2="40" y2="16"/></g>
+<polygon points="40,200 152,200 96,112 40,68" fill="var(--accent)" opacity=".18" stroke="var(--accent)" stroke-width="1.5"/>
+<g stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 4"><line x1="40" y1="68" x2="208" y2="200"/><line x1="40" y1="24" x2="152" y2="200"/></g>
+<g fill="var(--muted)" font-size="11" font-family="IBM Plex Mono,monospace"><text x="296" y="216" text-anchor="end">x₁</text><text x="30" y="22" text-anchor="end">x₂</text>
+<text x="214" y="194">x₁ + x₂ = 12</text><text x="64" y="30">2x₁ + x₂ = 16</text></g>
+<g fill="var(--accent)"><circle cx="40" cy="200" r="4"/><circle cx="152" cy="200" r="4"/><circle cx="40" cy="68" r="4"/></g>
+<circle cx="96" cy="112" r="7" fill="var(--amber)"/>
+<line x1="102" y1="116" x2="166" y2="140" stroke="var(--amber)" stroke-width="1.5"/><text x="170" y="144" font-size="12" font-weight="700" font-family="IBM Plex Mono,monospace" fill="var(--amber)">(4, 8) Z = 400</text>
+</svg></div>
+    </div>
+    <p class="note">The best answer always sits at a corner of the feasible region. The simplex method uses this: it moves from corner to corner, improving the objective each time, until no better corner exists.</p>
+  </div>
+
+  <div class="two sec-gap">
+    <div class="card reveal">
+      <h3>The simplex method, step by step</h3>
+      <ol class="steps">
+        <li><div><b>Standardise.</b> Turn each ≤ constraint into an equation by adding a slack variable.</div></li>
+        <li><div><b>Build the tableau.</b> Put the objective in the bottom row as −c₁, …, −cₙ.</div></li>
+        <li><div><b>Choose the pivot column.</b> Pick the most negative entry in the bottom row.</div></li>
+        <li><div><b>Choose the pivot row.</b> Use the minimum positive ratio of right-hand side to column entry.</div></li>
+        <li><div><b>Pivot.</b> Apply Gauss-Jordan row operations to make the pivot 1 and clear its column.</div></li>
+        <li><div><b>Stop or repeat.</b> When the bottom row has no negative entries, read off the solution.</div></li>
+      </ol>
+    </div>
+    <div class="card reveal">
+      <h3>Minimization through duality</h3>
+      <p class="d2">Minimization problems are solved with the dual method taught in my course:</p>
+      <ol class="steps">
+        <li><div>Write the coefficient matrix of the minimization problem.</div></li>
+        <li><div>Transpose it to form the dual maximization problem.</div></li>
+        <li><div>Solve the dual with the simplex method.</div></li>
+        <li><div>Read the primal solution from the final dual tableau.</div></li>
+      </ol>
+      <p class="note">The same idea explains why a cost-minimising purchasing plan and a value-maximising pricing problem are two views of one model.</p>
+    </div>
   </div>
 
   <article class="card proj hov wide major reveal sec-gap">
     <div class="pv"><svg viewBox="0 0 320 180" role="img" aria-label="Illustration of a simplex tableau with the most negative bottom-row entry highlighted as the pivot column"><rect x="14" y="14" width="292" height="152" rx="10" fill="var(--surface)" stroke="var(--line)"/><text x="28" y="34" font-size="11" font-family="IBM Plex Mono,monospace" fill="var(--muted)">simplex tableau</text><rect x="40" y="44" width="38" height="21" rx="5" fill="var(--accent)" opacity=".18"/><text x="59.0" y="58.5" text-anchor="middle" font-size="11" font-family="IBM Plex Mono,monospace" fill="var(--fg)"></text><rect x="81" y="44" width="38" height="21" rx="5" fill="var(--accent)" opacity=".18"/><text x="100.0" y="58.5" text-anchor="middle" font-size="11" font-family="IBM Plex Mono,monospace" fill="var(--fg)">x₁</text><rect x="122" y="44" width="38" height="21" rx="5" fill="var(--accent)" opacity=".18"/><text x="141.0" y="58.5" text-anchor="middle" font-size="11" font-family="IBM Plex Mono,monospace" fill="var(--fg)">x₂</text><rect x="163" y="44" width="38" height="21" rx="5" fill="var(--accent)" opacity=".18"/><text x="182.0" y="58.5" text-anchor="middle" font-size="11" font-family="IBM Plex Mono,monospace" fill="var(--fg)">s₁</text><rect x="204" y="44" width="38" height="21" rx="5" fill="var(--accent)" opacity=".18"/><text x="223.0" y="58.5" text-anchor="middle" font-size="11" font-family="IBM Plex Mono,monospace" fill="var(--fg)">s₂</text><rect x="245" y="44" width="38" height="21" rx="5" fill="var(--accent)" opacity=".18"/><text x="264.0" y="58.5" text-anchor="middle" font-size="11" font-family="IBM Plex Mono,monospace" fill="var(--fg)">RHS</text><rect x="40" y="68" width="38" height="21" rx="5" fill="var(--line)" opacity=".55"/><text x="59.0" y="82.5" text-anchor="middle" font-size="11" font-family="IBM Plex Mono,monospace" fill="var(--fg)">s₁</text><rect x="81" y="68" width="38" height="21" rx="5" fill="var(--line)" opacity=".55"/><text x="100.0" y="82.5" text-anchor="middle" font-size="11" font-family="IBM Plex Mono,monospace" fill="var(--fg)">1</text><rect x="122" y="68" width="38" height="21" rx="5" fill="var(--line)" opacity=".55"/><text x="141.0" y="82.5" text-anchor="middle" font-size="11" font-family="IBM Plex Mono,monospace" fill="var(--fg)">1</text><rect x="163" y="68" width="38" height="21" rx="5" fill="var(--line)" opacity=".55"/><text x="182.0" y="82.5" text-anchor="middle" font-size="11" font-family="IBM Plex Mono,monospace" fill="var(--fg)">1</text><rect x="204" y="68" width="38" height="21" rx="5" fill="var(--line)" opacity=".55"/><text x="223.0" y="82.5" text-anchor="middle" font-size="11" font-family="IBM Plex Mono,monospace" fill="var(--fg)">0</text><rect x="245" y="68" width="38" height="21" rx="5" fill="var(--line)" opacity=".55"/><text x="264.0" y="82.5" text-anchor="middle" font-size="11" font-family="IBM Plex Mono,monospace" fill="var(--fg)">12</text><rect x="40" y="92" width="38" height="21" rx="5" fill="var(--line)" opacity=".55"/><text x="59.0" y="106.5" text-anchor="middle" font-size="11" font-family="IBM Plex Mono,monospace" fill="var(--fg)">s₂</text><rect x="81" y="92" width="38" height="21" rx="5" fill="var(--line)" opacity=".55"/><text x="100.0" y="106.5" text-anchor="middle" font-size="11" font-family="IBM Plex Mono,monospace" fill="var(--fg)">2</text><rect x="122" y="92" width="38" height="21" rx="5" fill="var(--line)" opacity=".55"/><text x="141.0" y="106.5" text-anchor="middle" font-size="11" font-family="IBM Plex Mono,monospace" fill="var(--fg)">1</text><rect x="163" y="92" width="38" height="21" rx="5" fill="var(--line)" opacity=".55"/><text x="182.0" y="106.5" text-anchor="middle" font-size="11" font-family="IBM Plex Mono,monospace" fill="var(--fg)">0</text><rect x="204" y="92" width="38" height="21" rx="5" fill="var(--line)" opacity=".55"/><text x="223.0" y="106.5" text-anchor="middle" font-size="11" font-family="IBM Plex Mono,monospace" fill="var(--fg)">1</text><rect x="245" y="92" width="38" height="21" rx="5" fill="var(--line)" opacity=".55"/><text x="264.0" y="106.5" text-anchor="middle" font-size="11" font-family="IBM Plex Mono,monospace" fill="var(--fg)">16</text><rect x="40" y="116" width="38" height="21" rx="5" fill="var(--line)" opacity=".55"/><text x="59.0" y="130.5" text-anchor="middle" font-size="11" font-family="IBM Plex Mono,monospace" fill="var(--fg)">Z</text><rect x="81" y="116" width="38" height="21" rx="5" fill="var(--amber)" opacity=".9"/><text x="100.0" y="130.5" text-anchor="middle" font-size="11" font-family="IBM Plex Mono,monospace" fill="var(--surface)">-40</text><rect x="122" y="116" width="38" height="21" rx="5" fill="var(--line)" opacity=".55"/><text x="141.0" y="130.5" text-anchor="middle" font-size="11" font-family="IBM Plex Mono,monospace" fill="var(--fg)">-30</text><rect x="163" y="116" width="38" height="21" rx="5" fill="var(--line)" opacity=".55"/><text x="182.0" y="130.5" text-anchor="middle" font-size="11" font-family="IBM Plex Mono,monospace" fill="var(--fg)">0</text><rect x="204" y="116" width="38" height="21" rx="5" fill="var(--line)" opacity=".55"/><text x="223.0" y="130.5" text-anchor="middle" font-size="11" font-family="IBM Plex Mono,monospace" fill="var(--fg)">0</text><rect x="245" y="116" width="38" height="21" rx="5" fill="var(--line)" opacity=".55"/><text x="264.0" y="130.5" text-anchor="middle" font-size="11" font-family="IBM Plex Mono,monospace" fill="var(--fg)">0</text><rect x="14" y="150" width="0" height="0"/><text x="28" y="160" font-size="10" font-family="IBM Plex Mono,monospace" fill="var(--muted)">most negative entry = pivot column</text></svg></div>
     <div class="pb">
-      <div class="proj-top"><span class="cat">My project</span><span class="badge">Optimization</span></div>
+      <div class="proj-top"><span class="cat">Mathematics / Optimization</span><span class="badge">Interactive tool</span></div>
       <h3>Simplex Solver</h3>
-      <p class="desc">An interactive website I built to solve and learn linear programming problems with the simplex method, following the classroom method step by step.</p>
+      <p class="desc">An educational website for learning linear programming and optimization. It follows the classroom simplex convention exactly, so each tableau matches what is written in lectures and textbooks.</p>
+      <ul class="plain">
+        <li>Maximization with the simplex method</li>
+        <li>Minimization through the dual method</li>
+        <li>Interactive tableau, step by step</li>
+        <li>Graphical solver for two-variable problems</li>
+        <li>Learning center and practice lab</li>
+      </ul>
+      <div class="tech"><span>React</span><span>Tailwind CSS</span><span>Linear Programming</span></div>
       <div class="row"><a class="btn primary sm" href="https://shumaila1823.github.io/simplex-solver/" target="_blank" rel="noopener">Open Simplex Solver <svg class="s" aria-hidden="true"><use href="#ext"/></svg></a>
       <a class="btn sm" href="https://github.com/shumaila1823" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#gh"/></svg> GitHub</a></div>
     </div>
@@ -493,24 +542,37 @@ footer .brand{margin:0 0 10px}
 </section>
 
 <section id="ml">
-  <div class="sh reveal"><div class="eyebrow">Machine Learning</div><h2>Teaching computers to learn from data</h2></div>
+  <div class="sh reveal"><div class="eyebrow">Machine Learning</div><h2>Teaching computers to learn from data</h2><p>Machine learning finds patterns in past data and uses them to make predictions about new cases. I am studying it from the mathematics up: linear algebra, probability, calculus and optimization.</p></div>
 
-  <div class="card reveal">
-    <h3>About machine learning</h3>
-    <p class="d2">Machine learning finds patterns in past data and uses them to make predictions about new cases. I am studying it from the mathematics up, using linear algebra, probability, calculus and optimization. My focus is supervised classification, where a model learns from labelled examples to predict a category.</p>
-    <div class="tagrow" style="margin-top:0"><span>Classification</span><span>Random Forest</span><span>Decision Tree</span><span>KNN</span><span>Naive Bayes</span><span>SVM</span><span>PCA</span><span>Python</span></div>
+  <div class="two">
+    <div class="card reveal">
+      <h3>What I am learning</h3>
+      <ul class="defs">
+        <li><b>Supervised classification</b><span>Learning from labelled examples to predict a category, such as low, medium or high risk.</span></li>
+        <li><b>Core algorithms</b><span>K-Nearest Neighbors, Naive Bayes, Support Vector Machines, Decision Trees and Random Forests.</span></li>
+        <li><b>Dimensionality reduction</b><span>Principal Component Analysis (PCA) to simplify data while keeping its main variation.</span></li>
+        <li><b>Honest evaluation</b><span>Train and test splits, accuracy, precision, recall and confusion matrices.</span></li>
+      </ul>
+    </div>
+    <div class="card reveal">
+      <h3>Why mathematics matters here</h3>
+      <ul class="defs">
+        <li><b>Linear algebra</b><span>Data is stored as vectors and matrices, and PCA is built on eigenvectors.</span></li>
+        <li><b>Probability</b><span>Naive Bayes and model confidence come directly from probability rules.</span></li>
+        <li><b>Optimization</b><span>Training a model means minimising an error function, the same idea as in my optimization work.</span></li>
+      </ul>
+      <div class="tagrow"><span>Python</span><span>Pandas</span><span>Data Analysis</span><span>Visualization</span></div>
+    </div>
   </div>
 
   <article class="card sec-gap reveal mlproj">
-    <div class="proj-top"><span class="cat">My project</span><span class="badge">Machine Learning</span></div>
+    <div class="proj-top"><span class="cat">Course project</span><span class="badge">Machine Learning</span></div>
     <h3>Inventory Risk Classification</h3>
-    <p class="d2">A classification project for Amna Food Industries, Multan, that sorts inventory items by risk level so managers can act early.</p>
-    <ul class="defs kv">
-      <li><b>Task</b><span>Supervised classification of inventory risk</span></li>
-      <li><b>Algorithms</b><span>Random Forest, Decision Tree, KNN, Naive Bayes and SVM, with optional PCA</span></li>
-      <li><b>Evaluation</b><span>Train and test split, accuracy and confusion matrix</span></li>
-      <li><b>Deliverables</b><span>Project blueprint and a dashboard</span></li>
-    </ul>
+    <p class="d2">My Machine Learning course project, built around Amna Food Industries in Multan, a food manufacturing and distribution business. The goal is to classify inventory items by risk level so managers can act before stock problems become losses.</p>
+    <ol class="pipe" aria-label="Project workflow">
+      <li>Business problem</li><li>Target and data</li><li>Preprocessing</li><li>KNN, NB, SVM, DT, RF</li><li>Evaluation</li><li>Explainability</li><li>Business actions</li>
+    </ol>
+    <p class="note">The project separates public information from clearly labelled synthetic assumptions, and uses no confidential company data. It includes a project blueprint and a dashboard.</p>
   </article>
 </section>
 
@@ -542,6 +604,7 @@ footer .brand{margin:0 0 10px}
       <h3>Digital Signature and Certificate Verification</h3>
       <p class="d2"><b>Problem:</b> how do we know a document is genuine and unchanged?<br><b>Model:</b> hash the document, sign the hash with a private key, verify with the public key, and check the certificate that binds the key to an identity.</p>
       <div class="tagrow"><span>Hashing</span><span>Public-key cryptography</span><span>Certificates</span></div>
+      <div class="row"><a class="btn sm primary" href="https://shumaila1823.github.io/digital-signature-certificate-verification/" target="_blank" rel="noopener">Open tool <svg class="s" aria-hidden="true"><use href="#ext"/></svg></a></div>
     </article>
   </div>
 
@@ -554,6 +617,7 @@ footer .brand{margin:0 0 10px}
     <div class="tagrow" aria-label="Olympiad streams"><span>Industrial</span><span>AI Research</span><span>Mathematical</span></div>
   </div>
 </section>
+
 <section id="creative">
   <div class="sh reveal"><div class="eyebrow">Creative Work</div><h2>Graphic design and Canva</h2></div>
   <div class="card creative reveal">
@@ -651,8 +715,6 @@ footer .brand{margin:0 0 10px}
 /* ---------- Easy-to-edit content ---------- */
 // CV file: set the path or full link to your CV (for example "assets/Shumaila_CV.pdf").
 var CV_URL = "assets/Shumaila_CV.pdf";
-// Profile photo: set a path or data URL to show your photo permanently (for example "assets/shumaila.jpg").
-var PHOTO_SRC = "assets/shumaila.jpg";
 // ENI Solutions details. Fill these in when ready; empty fields show an "add later" placeholder.
 var ENI = { role:"", responsibilities:[], technologies:[], projects:[], achievements:[] };
 
@@ -710,9 +772,27 @@ var P = [
   desc:"An interactive web app built with Google AI Studio around the idea \"Decode the unknown. Discover the hidden message.\"",
   feats:["Decode hidden messages","Interactive, responsive interface","Built and hosted with Google AI Studio"],
   tech:["Google AI Studio","Generative AI","Web App"],
-  url:"https://mystery-message-decoder-1.ai.studio/"}
+  url:"https://mystery-message-decoder-1.ai.studio/"},
+ {id:"examgenius",title:"Exam Genius",cat:"AI / Web Application",tags:["ai","applications"],
+  desc:"An exam preparation web app that helps students study and practise for their exams in one place.",
+  feats:["Exam preparation and practice","Clean, responsive interface","Deployed live on Vercel"],
+  tech:["Web App","AI","Vercel"],
+  url:"https://exam-genius-six.vercel.app"},
+ {id:"legaldoc",title:"LegalDoc Assistant",cat:"AI / Streamlit Application",tags:["ai","applications"],
+  desc:"A Streamlit app that helps people work with legal documents, built with Python and generative AI.",
+  feats:["Legal document assistance","Built with Python and Streamlit","Deployed live on Streamlit Community Cloud"],
+  tech:["Python","Streamlit","Generative AI"],
+  url:"https://legaldoc-assistant.streamlit.app/"},
+ {id:"n8nreg",title:"Student Registration Form Automation",cat:"Automation / n8n",tags:["automation"],
+  desc:"An n8n workflow for student registration. A form submission triggers the workflow, which checks the entry and stores it in one place instead of copying details by hand.",
+  feats:["Form submission trigger","Automatic validation of entries","Registrations stored in one place","No manual copying between files"],
+  tech:["n8n","Webhook","Form","Automation"]},
+ {id:"zapbot",title:"University Chatbot",cat:"Automation / Zapier",tags:["automation","ai"],
+  desc:"A Zapier-connected chatbot that answers common university questions, such as admissions and department information, so students get quick replies.",
+  feats:["Answers common student questions","Connected through Zapier","Reduces repeated questions"],
+  tech:["Zapier","Chatbot","AI"]}
 ];
-var FILTERS=[["all","All"],["web","Web Development"],["ai","AI"],["data","Data"],["mathematics","Mathematics"],["business","Business"],["applications","Applications"]];
+var FILTERS=[["all","All"],["web","Web Development"],["ai","AI"],["data","Data"],["mathematics","Mathematics"],["business","Business"],["applications","Applications"],["automation","Automation"]];
 
 /* ---------- Helpers ---------- */
 var $=function(s,r){return (r||document).querySelector(s)};
@@ -770,19 +850,6 @@ function applyThemeUi(){var d=effTheme()==="dark";$("#themeIc use").setAttribute
   try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",applyThemeUi)}catch(e){}
 })();
 
-/* ---------- Photo ---------- */
-(function(){
-  var img=$("#photo"),ph=$("#photoPh");
-  function show(src){img.src=src;img.hidden=false;ph.hidden=true}
-  if(PHOTO_SRC)show(PHOTO_SRC);
-  $("#pickPhoto").addEventListener("click",function(){$("#photoFile").click()});
-  $("#photoFile").addEventListener("change",function(e){
-    var f=e.target.files&&e.target.files[0];if(!f)return;
-    if(!/^image\//.test(f.type)){toast("Please choose an image file.");return}
-    var r=new FileReader();r.onload=function(){show(r.result);toast("Photo shown on this page. To keep it, set PHOTO_SRC in the script.")};r.readAsDataURL(f);
-  });
-})();
-
 /* ---------- What I bring ---------- */
 (function(){
   var b=$("#bring");
@@ -838,7 +905,15 @@ function preview(id){
    weather:['Illustration of a weather dashboard with a search bar, a sun and cloud icon, metric tiles and a seven-day forecast row',
      '<rect x="14" y="14" width="292" height="152" rx="10" fill="'+S+'" stroke="'+L+'"/><rect x="28" y="26" width="170" height="16" rx="8" fill="'+L+'"/><circle cx="38" cy="34" r="3.5" fill="'+M+'"/><circle cx="62" cy="86" r="16" fill="'+W+'"/><g stroke="'+W+'" stroke-width="3" stroke-linecap="round"><line x1="62" y1="60" x2="62" y2="55"/><line x1="36" y1="86" x2="31" y2="86"/><line x1="88" y1="86" x2="93" y2="86"/><line x1="44" y1="68" x2="40" y2="64"/><line x1="80" y1="68" x2="84" y2="64"/></g><path d="M70 100a12 12 0 0 1 2-23 16 16 0 0 1 30 5 10 10 0 0 1-2 18z" fill="'+A+'" opacity=".85"/><rect x="118" y="56" width="88" height="14" rx="4" fill="'+A+'"/><rect x="118" y="78" width="60" height="6" rx="3" fill="'+M+'" opacity=".6"/><g fill="'+L+'"><rect x="218" y="52" width="76" height="26" rx="6"/><rect x="218" y="84" width="76" height="26" rx="6"/></g><g fill="'+A+'"><rect x="226" y="61" width="34" height="5" rx="2"/><rect x="226" y="93" width="28" height="5" rx="2"/></g><g fill="'+L+'">'+(function(){var s="";for(var i=0;i<7;i++)s+='<rect x="'+(28+i*38)+'" y="124" width="32" height="30" rx="6"/>';return s})()+'</g><g fill="'+W+'">'+(function(){var s="";for(var i=0;i<7;i++)s+='<circle cx="'+(44+i*38)+'" cy="134" r="3.5"/>';return s})()+'</g><g fill="'+A+'">'+(function(){var s="";for(var i=0;i<7;i++)s+='<rect x="'+(36+i*38)+'" y="144" width="16" height="4" rx="2"/>';return s})()+'</g>'],
    mystery:['Illustration of a mystery message being decoded: scrambled symbols on the left, an arrow and a revealed message on the right',
-     '<rect x="14" y="14" width="292" height="152" rx="10" fill="'+S+'" stroke="'+L+'"/><rect x="30" y="34" width="110" height="112" rx="8" fill="'+L+'"/><g font-family="IBM Plex Mono,monospace" font-size="15" fill="'+M+'"><text x="42" y="62">#4Xk@9</text><text x="42" y="86">Qz%7!w</text><text x="42" y="110">&amp;m3$Lp</text><text x="42" y="134">8vN*2r</text></g><g stroke="'+A+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M150 90h26"/><path d="M168 80l10 10-10 10"/></g><rect x="186" y="34" width="104" height="112" rx="8" fill="'+A+'" opacity=".16"/><g fill="'+A+'"><rect x="198" y="52" width="76" height="8" rx="3"/><rect x="198" y="72" width="58" height="8" rx="3"/><rect x="198" y="92" width="70" height="8" rx="3"/></g><circle cx="262" cy="126" r="10" fill="'+W+'"/><path d="M257 126l4 4 7-8" fill="none" stroke="'+S+'" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>']
+     '<rect x="14" y="14" width="292" height="152" rx="10" fill="'+S+'" stroke="'+L+'"/><rect x="30" y="34" width="110" height="112" rx="8" fill="'+L+'"/><g font-family="IBM Plex Mono,monospace" font-size="15" fill="'+M+'"><text x="42" y="62">#4Xk@9</text><text x="42" y="86">Qz%7!w</text><text x="42" y="110">&amp;m3$Lp</text><text x="42" y="134">8vN*2r</text></g><g stroke="'+A+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M150 90h26"/><path d="M168 80l10 10-10 10"/></g><rect x="186" y="34" width="104" height="112" rx="8" fill="'+A+'" opacity=".16"/><g fill="'+A+'"><rect x="198" y="52" width="76" height="8" rx="3"/><rect x="198" y="72" width="58" height="8" rx="3"/><rect x="198" y="92" width="70" height="8" rx="3"/></g><circle cx="262" cy="126" r="10" fill="'+W+'"/><path d="M257 126l4 4 7-8" fill="none" stroke="'+S+'" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>'],
+   examgenius:['Illustration of an exam practice screen with a question, answer options and a score ring',
+     '<rect x="14" y="14" width="292" height="152" rx="10" fill="'+S+'" stroke="'+L+'"/>'+'<rect x="30" y="30" width="150" height="10" rx="4" fill="'+A+'"/><rect x="30" y="50" width="200" height="6" rx="3" fill="'+L+'"/><g><rect x="30" y="72" width="170" height="20" rx="6" fill="'+L+'"/><rect x="30" y="98" width="170" height="20" rx="6" fill="'+A+'" opacity=".25" stroke="'+A+'"/><rect x="30" y="124" width="170" height="20" rx="6" fill="'+L+'"/></g><circle cx="256" cy="90" r="28" fill="none" stroke="'+L+'" stroke-width="8"/><path d="M256 62a28 28 0 1 1-26 38" fill="none" stroke="'+A+'" stroke-width="8" stroke-linecap="round"/><text x="256" y="95" text-anchor="middle" font-size="13" font-family="IBM Plex Mono,monospace" fill="'+A+'">A+</text>'],
+   legaldoc:['Illustration of a legal document with highlighted clauses beside an assistant chat bubble',
+     '<rect x="14" y="14" width="292" height="152" rx="10" fill="'+S+'" stroke="'+L+'"/>'+'<rect x="34" y="28" width="110" height="124" rx="6" fill="'+L+'" opacity=".5"/><g fill="'+M+'" opacity=".6"><rect x="46" y="44" width="60" height="5" rx="2"/><rect x="46" y="64" width="86" height="5" rx="2"/><rect x="46" y="96" width="80" height="5" rx="2"/><rect x="46" y="116" width="70" height="5" rx="2"/></g><rect x="44" y="76" width="90" height="12" rx="3" fill="'+W+'" opacity=".5"/><rect x="164" y="40" width="128" height="36" rx="10" fill="'+A+'" opacity=".18"/><rect x="176" y="54" width="90" height="6" rx="3" fill="'+A+'"/><rect x="164" y="92" width="128" height="48" rx="10" fill="'+S+'" stroke="'+L+'"/><rect x="176" y="104" width="100" height="6" rx="3" fill="'+M+'" opacity=".6"/><rect x="176" y="118" width="70" height="6" rx="3" fill="'+M+'" opacity=".6"/>'],
+   n8nreg:['Illustration of an n8n style workflow: a form node connected to a validation node and a storage node',
+     '<rect x="14" y="14" width="292" height="152" rx="10" fill="'+S+'" stroke="'+L+'"/>'+'<g stroke="'+A+'" stroke-width="2.5" fill="none"><path d="M92 90h44M184 90h44"/></g><rect x="32" y="64" width="60" height="52" rx="10" fill="'+S+'" stroke="'+A+'" stroke-width="2"/><rect x="44" y="78" width="36" height="5" rx="2" fill="'+M+'"/><rect x="44" y="90" width="36" height="5" rx="2" fill="'+M+'"/><rect x="44" y="102" width="22" height="5" rx="2" fill="'+A+'"/><rect x="136" y="64" width="48" height="52" rx="10" fill="'+A+'" opacity=".18" stroke="'+A+'" stroke-width="2"/><path d="M148 90l9 9 17-20" fill="none" stroke="'+A+'" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="228" y="64" width="60" height="52" rx="10" fill="'+S+'" stroke="'+A+'" stroke-width="2"/><g fill="'+W+'"><rect x="240" y="76" width="36" height="8" rx="2"/><rect x="240" y="90" width="36" height="8" rx="2" opacity=".7"/><rect x="240" y="104" width="36" height="8" rx="2" opacity=".45"/></g>'],
+   zapbot:['Illustration of a chatbot conversation: a student question bubble and a bot reply connected by a lightning bolt',
+     '<rect x="14" y="14" width="292" height="152" rx="10" fill="'+S+'" stroke="'+L+'"/>'+'<rect x="30" y="34" width="150" height="34" rx="12" fill="'+L+'"/><rect x="44" y="48" width="100" height="6" rx="3" fill="'+M+'" opacity=".7"/><rect x="140" y="100" width="150" height="42" rx="12" fill="'+A+'" opacity=".2" stroke="'+A+'"/><rect x="154" y="113" width="110" height="6" rx="3" fill="'+A+'"/><rect x="154" y="126" width="70" height="6" rx="3" fill="'+A+'"/><path d="M232 40l-18 30h14l-8 26 28-38h-15z" fill="'+W+'"/>']
   }[id];
   return o+art[0]+'">'+art[1]+"</svg>";
 }
@@ -853,8 +928,8 @@ function preview(id){
      '<div class="proj-top"><span class="cat">'+esc(p.cat)+'</span>'+(p.major?'<span class="badge">Major project</span>':"")+'</div>'+
      '<h3>'+esc(p.title)+'</h3><p class="desc">'+esc(p.desc)+'</p>'+
      '<div class="tech">'+(p.tech||TECH).map(function(t){return "<span>"+t+"</span>"}).join("")+'</div>'+
-     '<div class="row"><a class="btn primary sm" href="'+p.url+'" target="_blank" rel="noopener">View Live Project '+ic("ext")+'</a>'+
-     '<a class="btn sm" href="'+GH+'" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#gh"/></svg> GitHub</a>'+
+     '<div class="row">'+(p.url?'<a class="btn primary sm" href="'+p.url+'" target="_blank" rel="noopener">View Live Project '+ic("ext")+'</a>'+
+     '<a class="btn sm" href="'+GH+'" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#gh"/></svg> GitHub</a>':'')+
      '<button class="btn sm ghost" type="button" data-detail="'+i+'">View Details</button></div></div></article>');
   });
   FILTERS.forEach(function(f,i){var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=f[1];b.setAttribute("data-f",f[0]);b.setAttribute("aria-pressed",i===0);fb.appendChild(b)});
@@ -881,8 +956,8 @@ function openModal(i,from){
     '<p style="color:var(--muted)">'+esc(p.desc)+'</p>'+
     '<h4>Highlights</h4><ul class="cols">'+p.feats.map(function(f){return "<li>"+esc(f)+"</li>"}).join("")+'</ul>'+
     '<h4>Technologies</h4><div class="tech">'+(p.tech||TECH).map(function(t){return "<span>"+t+"</span>"}).join("")+'</div>'+
-    '<div class="row" style="margin-top:26px"><a class="btn primary" href="'+p.url+'" target="_blank" rel="noopener">View Live Project '+ic("ext")+'</a>'+
-    '<a class="btn" href="'+GH+'" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#gh"/></svg> GitHub</a></div>';
+    '<div class="row" style="margin-top:26px">'+(p.url?'<a class="btn primary" href="'+p.url+'" target="_blank" rel="noopener">View Live Project '+ic("ext")+'</a>'+
+    '<a class="btn" href="'+GH+'" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#gh"/></svg> GitHub</a>':'')+'</div>';
   $("#modal").hidden=false;document.body.style.overflow="hidden";$("#mClose").focus();
 }
 function closeModal(){var m=$("#modal");if(m.hidden)return;m.hidden=true;document.body.style.overflow="";if(lastFocus)lastFocus.focus()}
